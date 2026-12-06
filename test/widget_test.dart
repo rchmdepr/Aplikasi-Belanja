@@ -6,12 +6,15 @@ import 'package:state_management_demo/main.dart';
 import 'package:state_management_demo/providers/cart_provider.dart';
 
 void main() {
-  testWidgets('Tambah barang lalu checkout mengosongkan keranjang',
-      (tester) async {
-    await tester.pumpWidget(ChangeNotifierProvider(
-      create: (_) => CartProvider(),
-      child: const MyApp(),
-    ));
+  testWidgets('Tambah barang lalu checkout mengosongkan keranjang', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => CartProvider(),
+        child: const MyApp(),
+      ),
+    );
 
     await tester.tap(find.byIcon(Icons.add).first); // tambah Laptop
     await tester.pumpAndSettle(); // animasi SnackBar muncul
@@ -26,7 +29,35 @@ void main() {
     expect(find.text('Keranjang kosong'), findsOneWidget);
   });
 
-  // TODO(Opsional): setelah Tugas 1 selesai, tambahkan test untuk removeItem.
-  // Contoh: tambah 1 barang, buka keranjang, tap Icons.delete,
-  // lalu pastikan teks 'Keranjang kosong' muncul.
+  testWidgets('Badge dan format Rupiah diperbarui saat item dihapus', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      ChangeNotifierProvider(
+        create: (_) => CartProvider(),
+        child: const MyApp(),
+      ),
+    );
+
+    expect(find.text('Rp 10.000.000'), findsOneWidget);
+    expect(find.text('1'), findsNothing);
+
+    await tester.tap(find.byIcon(Icons.add).first);
+    await tester.pumpAndSettle();
+    expect(find.text('1'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.shopping_cart));
+    await tester.pumpAndSettle();
+    expect(find.text('Rp 10.000.000'), findsOneWidget);
+    expect(find.text('Total: Rp 10.000.000'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.delete));
+    await tester.pumpAndSettle();
+    expect(find.text('Keranjang kosong'), findsOneWidget);
+    expect(find.text('Total: Rp 0'), findsOneWidget);
+
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    expect(find.text('1'), findsNothing);
+  });
 }

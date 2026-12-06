@@ -21,14 +21,35 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    const accentColor = Color(0xFF176B5B);
+
     return MaterialApp(
-      title: 'State Management',
+      title: 'Nusa Store',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(colorSchemeSeed: Colors.blue),
+      theme: ThemeData(
+        useMaterial3: true,
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: accentColor,
+          primary: accentColor,
+          surface: const Color(0xFFF7F8F6),
+        ),
+        scaffoldBackgroundColor: const Color(0xFFF7F8F6),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color(0xFFF7F8F6),
+          foregroundColor: Color(0xFF172321),
+          elevation: 0,
+          centerTitle: false,
+        ),
+        snackBarTheme: SnackBarThemeData(
+          behavior: SnackBarBehavior.floating,
+          backgroundColor: const Color(0xFF172321),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(14),
+          ),
+        ),
+      ),
       home: const CatalogScreen(),
-      routes: {
-        '/cart': (context) => const CartScreen(),
-      },
+      routes: {'/cart': (context) => const CartScreen()},
     );
   }
 }
